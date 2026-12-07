@@ -88,6 +88,7 @@ import { tool as macAddressLookup } from './mac-address-lookup';
 import { tool as xmlFormatter } from './xml-formatter';
 import { tool as yamlViewer } from './yaml-viewer';
 import { tool as sqlServerConnectionString } from './sql-server-connection-string';
+import { tool as sqlServerSchemaDiff } from './sql-server-schema-diff';
 
 export const toolsByCategory: ToolCategory[] = [
   {
@@ -162,6 +163,7 @@ export const toolsByCategory: ToolCategory[] = [
       regexTester,
       regexMemo,
       sqlServerConnectionString,
+      sqlServerSchemaDiff,
     ],
   },
   {

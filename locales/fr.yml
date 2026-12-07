@@ -150,6 +150,38 @@ tools:
     maxPoolSizeHint: >-
       Maximum de connexions dans le pool. Recommandé : 100 (défaut), à ajuster selon la charge.
 
+  sql-server-schema-diff:
+    title: Comparateur de schémas SQL Server
+    description: Comparez des scripts de tables SQL Server et voyez les colonnes, types, valeurs par défaut, contraintes et index qui diffèrent.
+    compareTitle: Comparer des scripts de tables
+    scriptA: Schéma A (source)
+    scriptAHint: >-
+      Collez un script CREATE TABLE (SSMS : clic droit sur la table > Générer un script de la table > CREATE) ou une sortie « Générer des scripts » contenant plusieurs tables.
+    scriptB: Schéma B (cible)
+    scriptBHint: >-
+      Collez le script de l'autre version du schéma. Les tables sont appariées par nom, le préfixe de schéma est donc optionnel.
+    noTablesFound: >-
+      Aucune instruction CREATE TABLE trouvée dans ce script.
+    noDifferences: >-
+      Les deux scripts sont identiques (aucune différence de schéma détectée).
+    summary: '{tables} tables appariées comparées, {differences} différences trouvées.'
+    tablesOnlyInA: Tables présentes seulement dans le schéma A
+    tablesOnlyInB: Tables présentes seulement dans le schéma B
+    columns: Colonnes
+    changedColumns: Colonnes modifiées
+    constraints: Contraintes
+    indexes: Index
+    properties:
+      type: Type
+      nullability: Nullabilité
+      identity: Identity
+      default: Valeur par défaut
+      defaultConstraint: Contrainte par défaut
+      collation: Collation
+      computed: Colonne calculée
+      persisted: Persisted
+      sparse: Sparse
+
   token-generator:
     title: Générateur de token
     description: >-

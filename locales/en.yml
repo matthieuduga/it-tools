@@ -154,6 +154,38 @@ tools:
     maxPoolSizeHint: >-
       Maximum connections in the pool. Recommended: 100 (default), tune according to the load.
 
+  sql-server-schema-diff:
+    title: SQL Server schema diff
+    description: Compare table scripts from SQL Server and see columns, types, defaults, constraints and indexes that differ.
+    compareTitle: Compare table scripts
+    scriptA: Schema A (source)
+    scriptAHint: >-
+      Paste a CREATE TABLE script (SSMS: right click the table > Script Table as > CREATE To) or a Generate Scripts output containing several tables.
+    scriptB: Schema B (target)
+    scriptBHint: >-
+      Paste the script of the other version of the schema. Tables are matched by name, so the schema prefix is optional.
+    noTablesFound: >-
+      No CREATE TABLE statement found in this script.
+    noDifferences: >-
+      The two scripts are identical (no schema differences detected).
+    summary: '{tables} matching tables compared, {differences} differences found.'
+    tablesOnlyInA: Tables only in schema A
+    tablesOnlyInB: Tables only in schema B
+    columns: Columns
+    changedColumns: Changed columns
+    constraints: Constraints
+    indexes: Indexes
+    properties:
+      type: Type
+      nullability: Nullability
+      identity: Identity
+      default: Default
+      defaultConstraint: Default constraint
+      collation: Collation
+      computed: Computed
+      persisted: Persisted
+      sparse: Sparse
+
   password-strength-analyser:
     title: Password strength analyser
     description: Discover the strength of your password with this client-side-only password strength analyser and crack time estimation tool.
