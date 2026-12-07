@@ -17,6 +17,12 @@ test.describe('Tool - SQL Server schema diff', () => {
     await expect(page.getByText('The two scripts are identical (no schema differences detected).')).toBeVisible();
   });
 
+  test('Uses the wide layout', async ({ page }) => {
+    const width = await page.locator('.c-card').first().evaluate(element => element.getBoundingClientRect().width);
+
+    expect(width).toBeGreaterThan(600);
+  });
+
   test('Keeps both scripts after a reload', async ({ page }) => {
     await page.getByTestId('script-a').fill('CREATE TABLE [dbo].[A] ([Id] int)');
     await page.getByTestId('script-b').fill('CREATE TABLE [dbo].[B] ([Id] int)');

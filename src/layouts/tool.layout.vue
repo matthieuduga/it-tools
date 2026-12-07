@@ -28,11 +28,12 @@ const { t } = useI18n();
 const i18nKey = computed<string>(() => route.path.trim().replace('/', ''));
 const toolTitle = computed<string>(() => t(`tools.${i18nKey.value}.title`, String(route.meta.name)));
 const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.description`, String(route.meta.description)));
+const containerStyle = computed(() => ({ '--tool-max-width': `${Number(route.meta.maxWidth ?? 600)}px` }));
 </script>
 
 <template>
   <BaseLayout>
-    <div class="tool-layout">
+    <div class="tool-layout" :style="containerStyle">
       <div class="tool-header">
         <div flex flex-nowrap items-center justify-between>
           <n-h1>
@@ -52,7 +53,7 @@ const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.descrip
       </div>
     </div>
 
-    <div class="tool-content">
+    <div class="tool-content" :style="containerStyle">
       <slot />
     </div>
   </BaseLayout>
@@ -68,12 +69,12 @@ const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.descrip
   gap: 16px;
 
   ::v-deep(& > *) {
-    flex: 0 1 600px;
+    flex: 0 1 var(--tool-max-width, 600px);
   }
 }
 
 .tool-layout {
-  max-width: 600px;
+  max-width: var(--tool-max-width, 600px);
   margin: 0 auto;
   box-sizing: border-box;
 

@@ -9,5 +9,6 @@ export const tool = defineTool({
   keywords: ['sql', 'server', 'schema', 'diff', 'compare', 'table', 'columns', 'index', 'constraint', 'ssms', 'create', 'migration', 'database'],
   component: () => import('./sql-server-schema-diff.vue'),
   icon: TableIcon,
+  maxWidth: 1200,
   createdAt: new Date('2026-12-07'),
 });

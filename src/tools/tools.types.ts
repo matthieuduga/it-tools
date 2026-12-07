@@ -8,6 +8,7 @@ export interface Tool {
   component: () => Promise<Component>
   icon: Component
   redirectFrom?: string[]
+  maxWidth?: number
   isNew: boolean
   createdAt?: Date
 }
