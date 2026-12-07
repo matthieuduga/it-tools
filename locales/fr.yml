@@ -65,6 +65,10 @@ tools:
     text: Texte
     data: Données
 
+  sql-server-connection-string:
+    title: Chaîne de connexion SQL Server
+    description: Construisez et décodez des chaînes de connexion SQL Server avec authentification Windows, SQL Server ou Entra ID.
+
   token-generator:
     title: Générateur de token
     description: >-

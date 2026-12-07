@@ -71,6 +71,10 @@ tools:
     text: Text
     data: Data
 
+  sql-server-connection-string:
+    title: SQL Server connection string
+    description: Build and decode SQL Server connection strings with Windows, SQL Server or Entra ID authentication.
+
   password-strength-analyser:
     title: Password strength analyser
     description: Discover the strength of your password with this client-side-only password strength analyser and crack time estimation tool.
