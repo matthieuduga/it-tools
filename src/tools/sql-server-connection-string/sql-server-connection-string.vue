@@ -358,7 +358,7 @@ const { copy } = useCopy({ source: connectionString, text: t('tools.sql-server-c
         >
           <n-switch v-model:value="trustServerCertificate" :disabled="encrypt === 'Strict'" />
         </n-form-item>
-        <div class="text-xs op-60 -mt-2">
+        <div class="mt-1 text-xs op-60">
           {{ t('tools.sql-server-connection-string.trustServerCertificateHint') }}
         </div>
       </div>
@@ -393,7 +393,7 @@ const { copy } = useCopy({ source: connectionString, text: t('tools.sql-server-c
               <n-form-item :label="t('tools.sql-server-connection-string.connectTimeout')" :show-feedback="false">
                 <n-input-number v-model:value="connectTimeout" :min="0" w-full />
               </n-form-item>
-              <div class="text-xs op-60 -mt-2">
+              <div class="mt-1 text-xs op-60">
                 {{ t('tools.sql-server-connection-string.connectTimeoutHint') }}
               </div>
             </div>
@@ -401,7 +401,7 @@ const { copy } = useCopy({ source: connectionString, text: t('tools.sql-server-c
               <n-form-item :label="t('tools.sql-server-connection-string.commandTimeout')" :show-feedback="false">
                 <n-input-number v-model:value="commandTimeout" :min="0" w-full />
               </n-form-item>
-              <div class="text-xs op-60 -mt-2">
+              <div class="mt-1 text-xs op-60">
                 {{ t('tools.sql-server-connection-string.commandTimeoutHint') }}
               </div>
             </div>
@@ -409,7 +409,7 @@ const { copy } = useCopy({ source: connectionString, text: t('tools.sql-server-c
               <n-form-item :label="t('tools.sql-server-connection-string.applicationIntent')" :show-feedback="false">
                 <c-select v-model:value="applicationIntent" :options="applicationIntentOptions" />
               </n-form-item>
-              <div class="text-xs op-60 -mt-2">
+              <div class="mt-1 text-xs op-60">
                 {{ t('tools.sql-server-connection-string.applicationIntentHint') }}
               </div>
             </div>
@@ -417,7 +417,7 @@ const { copy } = useCopy({ source: connectionString, text: t('tools.sql-server-c
               <n-form-item :label="t('tools.sql-server-connection-string.packetSize')" :show-feedback="false">
                 <n-input-number v-model:value="packetSize" :min="512" :max="32768" w-full />
               </n-form-item>
-              <div class="text-xs op-60 -mt-2">
+              <div class="mt-1 text-xs op-60">
                 {{ t('tools.sql-server-connection-string.packetSizeHint') }}
               </div>
             </div>
@@ -425,7 +425,7 @@ const { copy } = useCopy({ source: connectionString, text: t('tools.sql-server-c
               <n-form-item :label="t('tools.sql-server-connection-string.connectRetryCount')" :show-feedback="false">
                 <n-input-number v-model:value="connectRetryCount" :min="0" :max="255" w-full />
               </n-form-item>
-              <div class="text-xs op-60 -mt-2">
+              <div class="mt-1 text-xs op-60">
                 {{ t('tools.sql-server-connection-string.connectRetryCountHint') }}
               </div>
             </div>
@@ -433,7 +433,7 @@ const { copy } = useCopy({ source: connectionString, text: t('tools.sql-server-c
               <n-form-item :label="t('tools.sql-server-connection-string.connectRetryInterval')" :show-feedback="false">
                 <n-input-number v-model:value="connectRetryInterval" :min="1" :max="60" w-full />
               </n-form-item>
-              <div class="text-xs op-60 -mt-2">
+              <div class="mt-1 text-xs op-60">
                 {{ t('tools.sql-server-connection-string.connectRetryIntervalHint') }}
               </div>
             </div>
@@ -447,7 +447,7 @@ const { copy } = useCopy({ source: connectionString, text: t('tools.sql-server-c
             >
               <n-switch v-model:value="multiSubnetFailover" />
             </n-form-item>
-            <div class="text-xs op-60 -mt-2">
+            <div class="mt-1 text-xs op-60">
               {{ t('tools.sql-server-connection-string.multiSubnetFailoverHint') }}
             </div>
           </div>
@@ -460,7 +460,7 @@ const { copy } = useCopy({ source: connectionString, text: t('tools.sql-server-c
             >
               <n-switch v-model:value="multipleActiveResultSets" />
             </n-form-item>
-            <div class="text-xs op-60 -mt-2">
+            <div class="mt-1 text-xs op-60">
               {{ t('tools.sql-server-connection-string.marsHint') }}
             </div>
           </div>
@@ -473,7 +473,7 @@ const { copy } = useCopy({ source: connectionString, text: t('tools.sql-server-c
             >
               <n-switch v-model:value="pooling" />
             </n-form-item>
-            <div class="text-xs op-60 -mt-2">
+            <div class="mt-1 text-xs op-60">
               {{ t('tools.sql-server-connection-string.poolingHint') }}
             </div>
           </div>
@@ -483,7 +483,7 @@ const { copy } = useCopy({ source: connectionString, text: t('tools.sql-server-c
               <n-form-item :label="t('tools.sql-server-connection-string.minPoolSize')" :show-feedback="false">
                 <n-input-number v-model:value="minPoolSize" :min="0" w-full />
               </n-form-item>
-              <div class="text-xs op-60 -mt-2">
+              <div class="mt-1 text-xs op-60">
                 {{ t('tools.sql-server-connection-string.minPoolSizeHint') }}
               </div>
             </div>
@@ -491,7 +491,7 @@ const { copy } = useCopy({ source: connectionString, text: t('tools.sql-server-c
               <n-form-item :label="t('tools.sql-server-connection-string.maxPoolSize')" :show-feedback="false">
                 <n-input-number v-model:value="maxPoolSize" :min="1" w-full />
               </n-form-item>
-              <div class="text-xs op-60 -mt-2">
+              <div class="mt-1 text-xs op-60">
                 {{ t('tools.sql-server-connection-string.maxPoolSizeHint') }}
               </div>
             </div>
