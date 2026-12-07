@@ -38,40 +38,18 @@ about:
   content: >
     # Über IT-Tools
 
-    Diese wunderbare Website, erstellt mit ❤ von [Corentin
-    Thomasset](https://corentin.tech?utm_source=it-tools&utm_medium=about), sammelt nützliche Tools für
-    Entwickler und Menschen, die in der IT arbeiten. Wenn du sie nützlich
-    findest, teile sie gerne mit Personen, von denen du denkst, dass sie sie
-    ebenfalls nützlich finden könnten, und vergiss nicht, sie in deiner
-    Lesezeichenleiste zu speichern!
+    Diese Website ist ein Fork von [IT-Tools](https://github.com/CorentinTh/it-tools), ursprünglich erstellt von Corentin Thomasset. Dieser Fork wird von [matthieuduga](https://github.com/matthieuduga) gepflegt und nicht mehr von Corentin Thomasset entwickelt oder gepflegt.
 
-    IT-Tools ist Open Source (unter der GPL-3.0-Lizenz) und kostenlos und wird es
-    immer sein, aber es kostet mich Geld, die Website zu hosten und den
-    Domainnamen zu erneuern. Wenn du meine Arbeit unterstützen möchtest und mich
-    ermutigen möchtest, mehr Tools hinzuzufügen, überlege bitte, mich durch
-    [Sponsoring](https://www.buymeacoffee.com/cthmsst) zu unterstützen.
+    IT-Tools sammelt praktische Werkzeuge für Entwickler und Menschen, die in der IT arbeiten. Das Projekt ist Open Source unter der GPL-3.0-Lizenz. Das Originalprojekt liegt im Repository [CorentinTh/it-tools](https://github.com/CorentinTh/it-tools); dieser Fork ist unter [matthieuduga/it-tools](https://github.com/matthieuduga/it-tools) zu finden.
 
     ## Technologien
 
-    IT-Tools wurde mit Vue.js (Vue 3) und der Naive UI-Komponentenbibliothek
-    erstellt und wird von Vercel gehostet und kontinuierlich bereitgestellt. In
-    einigen Tools werden Drittanbieter-Open-Source-Bibliotheken verwendet. Du
-    findest die vollständige Liste in der
-    [package.json](https://github.com/CorentinTh/it-tools/blob/main/package.json)-Datei
-    des Repositorys.
+    Entwickelt mit Vue.js (Vue 3), der Naive UI-Komponentenbibliothek, UnoCSS und Vite. Einige Werkzeuge verwenden Open-Source-Bibliotheken von Drittanbietern; die vollständige Liste steht in der Datei [package.json](https://github.com/matthieuduga/it-tools/blob/main/package.json).
 
-    ## Einen Fehler gefunden? Ein Tool fehlt?
+    ## Fehler gefunden? Ein Werkzeug fehlt?
 
-    Wenn du ein Tool benötigst, das hier noch nicht vorhanden ist, und du
-    denkst, dass es nützlich sein könnte, bist du herzlich eingeladen, einen
-    Feature-Request im
-    [Issues-Bereich](https://github.com/CorentinTh/it-tools/issues/new/choose)
-    im GitHub-Repository einzureichen.
+    Bitte ein Issue im [Issues-Bereich](https://github.com/matthieuduga/it-tools/issues) des Repositorys dieses Forks eröffnen.
 
-    Und wenn du einen Fehler gefunden hast oder etwas nicht wie erwartet
-    funktioniert, melde bitte einen Fehler im
-    [Issues-Bereich](https://github.com/CorentinTh/it-tools/issues/new/choose)
-    im GitHub-Repository.
 favoriteButton:
   remove: Aus Favoriten entfernen
   add: Zu Favoriten hinzufügen
