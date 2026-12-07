@@ -17,6 +17,16 @@ test.describe('Tool - SQL Server schema diff', () => {
     await expect(page.getByText('The two scripts are identical (no schema differences detected).')).toBeVisible();
   });
 
+  test('Keeps both scripts after a reload', async ({ page }) => {
+    await page.getByTestId('script-a').fill('CREATE TABLE [dbo].[A] ([Id] int)');
+    await page.getByTestId('script-b').fill('CREATE TABLE [dbo].[B] ([Id] int)');
+
+    await page.reload();
+
+    await expect(page.getByTestId('script-a')).toHaveValue('CREATE TABLE [dbo].[A] ([Id] int)');
+    await expect(page.getByTestId('script-b')).toHaveValue('CREATE TABLE [dbo].[B] ([Id] int)');
+  });
+
   test('Compares two table scripts', async ({ page }) => {
     await page.getByTestId('script-a').fill('CREATE TABLE [dbo].[Users] ([Id] int NOT NULL, [Name] nvarchar(50) NULL)');
     await page.getByTestId('script-b').fill('CREATE TABLE [dbo].[Users] ([Id] int NOT NULL, [Name] nvarchar(100) NOT NULL, [Email] nvarchar(255) NULL)');
