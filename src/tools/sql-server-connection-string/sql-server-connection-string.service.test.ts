@@ -1,119 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { SqlConnectionOptions } from './sql-server-connection-string.service';
-import { buildConnectionString, parseConnectionString, quoteValue } from './sql-server-connection-string.service';
-
-const baseOptions: SqlConnectionOptions = {
-  dataSource: 'localhost',
-  initialCatalog: '',
-  authMode: 'windows',
-  entraAuthMethod: 'Active Directory Default',
-  userId: '',
-  password: '',
-  encrypt: 'Mandatory',
-  trustServerCertificate: false,
-  hostNameInCertificate: '',
-  applicationName: '',
-  applicationIntent: 'ReadWrite',
-  multiSubnetFailover: false,
-  connectTimeout: 15,
-  commandTimeout: 30,
-  pooling: true,
-  minPoolSize: 0,
-  maxPoolSize: 100,
-  multipleActiveResultSets: false,
-  packetSize: 8000,
-  connectRetryCount: 1,
-  connectRetryInterval: 10,
-};
+import { parseConnectionString, quoteValue, setConnectionStringValue } from './sql-server-connection-string.service';
 
 describe('sql-server-connection-string', () => {
-  describe('buildConnectionString', () => {
-    it('builds a Windows authentication string without credentials', () => {
-      const result = buildConnectionString(baseOptions);
-
-      expect(result).toBe('Data Source=localhost;Integrated Security=True;Encrypt=Mandatory');
-      expect(result).not.toContain('User ID');
-      expect(result).not.toContain('Password');
-    });
-
-    it('builds a SQL login string', () => {
-      const result = buildConnectionString({ ...baseOptions, authMode: 'sql', userId: 'sa', password: 'secret' });
-
-      expect(result).toBe('Data Source=localhost;User ID=sa;Password=secret;Encrypt=Mandatory');
-      expect(result).not.toContain('Integrated Security');
-    });
-
-    it('builds an Entra ID service principal string with client id and secret', () => {
-      const result = buildConnectionString({
-        ...baseOptions,
-        authMode: 'entra',
-        entraAuthMethod: 'Active Directory Service Principal',
-        userId: 'client-id',
-        password: 'client-secret',
-      });
-
-      expect(result).toContain('Authentication=Active Directory Service Principal');
-      expect(result).toContain('User ID=client-id');
-      expect(result).toContain('Password=client-secret');
-    });
-
-    it('builds a managed identity string without credentials', () => {
-      const result = buildConnectionString({
-        ...baseOptions,
-        authMode: 'entra',
-        entraAuthMethod: 'Active Directory Managed Identity',
-      });
-
-      expect(result).toContain('Authentication=Active Directory Managed Identity');
-      expect(result).not.toContain('User ID');
-      expect(result).not.toContain('Password');
-    });
-
-    it('never emits a password for methods that do not accept one', () => {
-      const result = buildConnectionString({
-        ...baseOptions,
-        authMode: 'entra',
-        entraAuthMethod: 'Active Directory Interactive',
-        password: 'stale-password',
-      });
-
-      expect(result).not.toContain('Password');
-    });
-
-    it('emits non-default advanced options only', () => {
-      const result = buildConnectionString({
-        ...baseOptions,
-        applicationName: 'MyApp',
-        applicationIntent: 'ReadOnly',
-        multiSubnetFailover: true,
-        connectTimeout: 30,
-        pooling: false,
-        multipleActiveResultSets: true,
-        packetSize: 4096,
-        connectRetryCount: 3,
-        connectRetryInterval: 5,
-      });
-
-      expect(result).toContain('Application Name=MyApp');
-      expect(result).toContain('Application Intent=ReadOnly');
-      expect(result).toContain('Multi Subnet Failover=True');
-      expect(result).toContain('Connect Timeout=30');
-      expect(result).toContain('Pooling=False');
-      expect(result).toContain('Multiple Active Result Sets=True');
-      expect(result).toContain('Packet Size=4096');
-      expect(result).toContain('Connect Retry Count=3');
-      expect(result).toContain('Connect Retry Interval=5');
-      expect(buildConnectionString(baseOptions)).not.toContain('Pooling');
-    });
-
-    it('ignores trust server certificate when encryption is strict', () => {
-      const result = buildConnectionString({ ...baseOptions, encrypt: 'Strict', trustServerCertificate: true });
-
-      expect(result).toContain('Encrypt=Strict');
-      expect(result).not.toContain('Trust Server Certificate');
-    });
-  });
-
   describe('quoteValue', () => {
     it('quotes values that need it', () => {
       expect(quoteValue('simple')).toBe('simple');
@@ -186,25 +74,38 @@ describe('sql-server-connection-string', () => {
 
       expect(parsed.warnings.some(({ type, message }) => type === 'error' && message.includes('Min Pool Size'))).toBe(true);
     });
+  });
 
-    it('round-trips a value with semicolons, quotes and braces', () => {
-      const connectionString = buildConnectionString({
-        ...baseOptions,
-        authMode: 'sql',
-        userId: 'sa',
-        password: 'p;a\'s"s}s',
-      });
-      const parsed = parseConnectionString(connectionString);
+  describe('setConnectionStringValue', () => {
+    it('adds a key to an empty string', () => {
+      expect(setConnectionStringValue('', 'Data Source', 'localhost')).toBe('Data Source=localhost');
+    });
 
-      expect(parsed.entries.find(({ key }) => key === 'Password')?.value).toBe('p;a\'s"s}s');
+    it('updates an existing key and keeps the other entries', () => {
+      expect(setConnectionStringValue('Server=db;Database=shop;Encrypt=Strict', 'Data Source', 'other'))
+        .toBe('Data Source=other;Initial Catalog=shop;Encrypt=Strict');
+    });
+
+    it('removes a key when the value is undefined', () => {
+      expect(setConnectionStringValue('Server=db;Encrypt=Strict', 'Encrypt', undefined)).toBe('Data Source=db');
+    });
+
+    it('keeps unknown keys', () => {
+      expect(setConnectionStringValue('Server=db;Foo=bar', 'Data Source', 'other')).toBe('Data Source=other;Foo=bar');
+    });
+
+    it('quotes values that need it and round-trips them', () => {
+      const withValue = setConnectionStringValue('', 'Password', 'p;a\'s"s}s');
+
+      expect(withValue).toBe('Password={p;a\'s"s}}s}');
+      expect(parseConnectionString(withValue).entries[0].value).toBe('p;a\'s"s}s');
     });
 
     it('preserves leading and trailing spaces in passwords', () => {
-      const connectionString = buildConnectionString({ ...baseOptions, authMode: 'sql', userId: 'sa', password: ' secret ' });
-      const parsed = parseConnectionString(connectionString);
+      const withValue = setConnectionStringValue('', 'Password', ' secret ');
 
-      expect(connectionString).toContain('Password=\' secret \'');
-      expect(parsed.entries.find(({ key }) => key === 'Password')?.value).toBe(' secret ');
+      expect(withValue).toBe('Password=\' secret \'');
+      expect(parseConnectionString(withValue).entries[0].value).toBe(' secret ');
     });
   });
 });

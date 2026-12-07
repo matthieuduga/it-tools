@@ -11,30 +11,6 @@ export type EntraAuthMethod =
 
 export type EncryptOption = 'Optional' | 'Mandatory' | 'Strict';
 
-export interface SqlConnectionOptions {
-  dataSource: string
-  initialCatalog: string
-  authMode: SqlAuthMode
-  entraAuthMethod: EntraAuthMethod
-  userId: string
-  password: string
-  encrypt: EncryptOption
-  trustServerCertificate: boolean
-  hostNameInCertificate: string
-  applicationName: string
-  applicationIntent: 'ReadWrite' | 'ReadOnly'
-  multiSubnetFailover: boolean
-  connectTimeout: number
-  commandTimeout: number
-  pooling: boolean
-  minPoolSize: number
-  maxPoolSize: number
-  multipleActiveResultSets: boolean
-  packetSize: number
-  connectRetryCount: number
-  connectRetryInterval: number
-}
-
 export interface ConnectionStringEntry {
   key: string
   value: string
@@ -241,134 +217,6 @@ export function quoteValue(value: string): string {
   return `{${value.replace(/}/g, '}}')}}`;
 }
 
-export function buildConnectionString(options: SqlConnectionOptions): string {
-  const pairs: { key: string; value: string }[] = [];
-
-  const add = (key: string, value: string | number | undefined) => {
-    if (value === undefined) {
-      return;
-    }
-
-    const stringValue = String(value);
-    if (stringValue === '') {
-      return;
-    }
-
-    pairs.push({ key, value: stringValue });
-  };
-
-  add('Data Source', options.dataSource.trim());
-  add('Initial Catalog', options.initialCatalog.trim());
-
-  if (options.authMode === 'windows') {
-    add('Integrated Security', 'True');
-  }
-  else if (options.authMode === 'sql') {
-    add('User ID', options.userId.trim());
-    add('Password', options.password);
-  }
-  else {
-    add('Authentication', options.entraAuthMethod);
-
-    if (options.entraAuthMethod === 'Active Directory Service Principal') {
-      add('User ID', options.userId.trim());
-      add('Password', options.password);
-    }
-    else if (options.entraAuthMethod === 'Active Directory Managed Identity') {
-      add('User ID', options.userId.trim());
-    }
-  }
-
-  add('Encrypt', options.encrypt);
-
-  if (options.encrypt !== 'Strict' && options.trustServerCertificate) {
-    add('Trust Server Certificate', 'True');
-  }
-
-  if (!options.trustServerCertificate) {
-    add('Host Name In Certificate', options.hostNameInCertificate.trim());
-  }
-
-  add('Application Name', options.applicationName.trim());
-
-  if (options.applicationIntent !== 'ReadWrite') {
-    add('Application Intent', options.applicationIntent);
-  }
-
-  if (options.multiSubnetFailover) {
-    add('Multi Subnet Failover', 'True');
-  }
-
-  if (options.connectTimeout !== 15) {
-    add('Connect Timeout', options.connectTimeout);
-  }
-
-  if (options.commandTimeout !== 30) {
-    add('Command Timeout', options.commandTimeout);
-  }
-
-  if (!options.pooling) {
-    add('Pooling', 'False');
-  }
-  else {
-    if (options.minPoolSize !== 0) {
-      add('Min Pool Size', options.minPoolSize);
-    }
-
-    if (options.maxPoolSize !== 100) {
-      add('Max Pool Size', options.maxPoolSize);
-    }
-  }
-
-  if (options.multipleActiveResultSets) {
-    add('Multiple Active Result Sets', 'True');
-  }
-
-  if (options.packetSize !== 8000) {
-    add('Packet Size', options.packetSize);
-  }
-
-  if (options.connectRetryCount !== 1) {
-    add('Connect Retry Count', options.connectRetryCount);
-  }
-
-  if (options.connectRetryInterval !== 10) {
-    add('Connect Retry Interval', options.connectRetryInterval);
-  }
-
-  return pairs.map(({ key, value }) => `${key}=${quoteValue(value)}`).join(';');
-}
-
-export function validateConnectionOptions(options: SqlConnectionOptions): ConnectionStringWarning[] {
-  const warnings: ConnectionStringWarning[] = [];
-
-  if (options.pooling && options.minPoolSize > options.maxPoolSize) {
-    warnings.push({ type: 'error', message: 'Min Pool Size cannot be greater than Max Pool Size.' });
-  }
-
-  if (options.packetSize < 512 || options.packetSize > 32768) {
-    warnings.push({ type: 'error', message: 'Packet Size must be between 512 and 32768.' });
-  }
-
-  if (options.encrypt === 'Strict' && options.trustServerCertificate) {
-    warnings.push({ type: 'warning', message: 'Trust Server Certificate is ignored when Encrypt=Strict.' });
-  }
-
-  if (options.trustServerCertificate && options.encrypt !== 'Strict') {
-    warnings.push({ type: 'warning', message: 'Trusting the server certificate disables certificate validation. Use it for development only.' });
-  }
-
-  if (
-    options.authMode === 'entra'
-    && options.entraAuthMethod === 'Active Directory Service Principal'
-    && (!options.userId.trim() || !options.password)
-  ) {
-    warnings.push({ type: 'warning', message: 'Service Principal authentication requires a client ID and a client secret.' });
-  }
-
-  return warnings;
-}
-
 export function parseConnectionString(input: string): ParsedConnectionString {
   const rawEntries: { key: string; value: string }[] = [];
 
@@ -446,6 +294,14 @@ export function parseConnectionString(input: string): ParsedConnectionString {
     warnings.push({ type: 'warning', message: 'Trust Server Certificate is ignored when Encrypt=Strict.' });
   }
 
+  if (encrypt !== 'strict' && trustServerCertificate) {
+    warnings.push({ type: 'warning', message: 'Trusting the server certificate disables certificate validation. Use it for development only.' });
+  }
+
+  if (authentication?.toLowerCase() === 'active directory service principal' && (!userId || !password)) {
+    warnings.push({ type: 'warning', message: 'Active Directory Service Principal requires User ID (client ID) and Password (client secret).' });
+  }
+
   if (
     getValue('Min Pool Size') !== undefined
     && getValue('Max Pool Size') !== undefined
@@ -485,4 +341,18 @@ export function parseConnectionString(input: string): ParsedConnectionString {
     authenticationMethod: authentication,
     warnings,
   };
+}
+
+export function setConnectionStringValue(input: string, key: string, value: string | undefined): string {
+  const { entries } = parseConnectionString(input);
+  const values = new Map(entries.map(entry => [entry.key, entry.value] as const));
+
+  if (value === undefined || value === '') {
+    values.delete(key);
+  }
+  else {
+    values.set(key, value);
+  }
+
+  return [...values.entries()].map(([entryKey, entryValue]) => `${entryKey}=${quoteValue(entryValue)}`).join(';');
 }

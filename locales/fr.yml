@@ -68,6 +68,87 @@ tools:
   sql-server-connection-string:
     title: Chaîne de connexion SQL Server
     description: Construisez et décodez des chaînes de connexion SQL Server avec authentification Windows, SQL Server ou Entra ID.
+    connectionString: Chaîne de connexion
+    copy: Copier la chaîne de connexion
+    copied: Chaîne de connexion copiée dans le presse-papiers
+    authentication: Authentification
+    authWindows: Windows
+    authSql: Login SQL
+    authEntra: Entra ID
+    windowsHint: >-
+      Utilise l'identité Windows du processus. Recommandé dans un domaine Windows : aucun secret à stocker. Attention, sur un serveur c'est le compte de l'app pool ou du service, pas celui de l'utilisateur du site.
+    sqlHint: >-
+      Login et mot de passe stockés dans SQL Server. Recommandé uniquement si Windows ou Entra ID n'est pas possible, avec un login à privilèges minimaux et le secret hors du code.
+    entraHint: >-
+      Microsoft Entra ID. Recommandé pour Azure SQL et Fabric : Default sur un poste de dev, Managed Identity dans Azure.
+    server: Serveur / Data Source
+    serverHint: >-
+      Hôte et instance : localhost, hote,1433, hote\SQLEXPRESS ou (localdb)\MSSQLLocalDB. Recommandé en production : un nom DNS avec le port explicite (tcp:sql.example.com,1433).
+    database: Base / Initial Catalog
+    databaseHint: >-
+      Base ouverte après le login. Recommandé : toujours la préciser.
+    userId: User ID
+    userIdHint: >-
+      Login SQL, ou client ID pour Entra ID. Recommandé : un compte dédié à privilèges minimaux.
+    password: Mot de passe
+    passwordHint: >-
+      Secret du login SQL. Recommandé : jamais dans le code source ; user-secrets, variables d'environnement ou coffre-fort.
+    entraMethod: Méthode Entra ID
+    entraMethodHint: >-
+      Default suit la chaîne d'identifiants locale ; Managed Identity est la méthode à utiliser dans Azure.
+    clientId: User ID (client ID)
+    clientIdOptional: User ID (client ID, optionnel)
+    clientIdHint: >-
+      Client ID de l'application ou de l'identité managée affectée à l'utilisateur.
+    clientSecret: Secret client
+    clientSecretHint: >-
+      Secret du service principal. Recommandé : dans un coffre-fort, jamais dans appsettings.json.
+    encrypt: Encrypt
+    encryptHint: >-
+      Chiffrement TLS de la connexion. Recommandé : Mandatory (défaut depuis SqlClient 4.0), Strict si le serveur supporte TDS 8.0. Jamais Optional en production.
+    trustServerCertificate: Trust server certificate
+    trustServerCertificateHint: >-
+      Ignore la validation du certificat. Recommandé : false en production, true uniquement en développement avec un certificat auto-signé. Ignoré si Encrypt=Strict.
+    hostNameInCertificate: Host Name In Certificate (optionnel)
+    hostNameInCertificateHint: >-
+      Nom attendu dans le certificat s'il diffère du nom du serveur. Recommandé : laisser vide si le certificat correspond.
+    advancedOptions: Options avancées
+    applicationName: Application Name
+    applicationNameHint: >-
+      Identifie l'application dans les sessions serveur (APP_NAME()). Recommandé : un nom stable par application.
+    connectTimeout: Connect timeout (s)
+    connectTimeoutHint: >-
+      Attente maximale à l'ouverture. Recommandé : 15 (défaut), 30 sur réseau lent, jamais 0 en production.
+    commandTimeout: Command timeout (s)
+    commandTimeoutHint: >-
+      Timeout par défaut des commandes. Recommandé : 30 (défaut), à augmenter pour les requêtes longues.
+    applicationIntent: Application Intent
+    applicationIntentHint: >-
+      ReadOnly route les lectures vers un réplica lisible sur un groupe de disponibilité. Recommandé : ReadWrite sauf besoin de routage lecture.
+    packetSize: Packet size
+    packetSizeHint: >-
+      Taille des paquets TDS (512-32768). Recommandé : 8000 (défaut) ; à ne changer que pour une raison réseau ou de volume précise.
+    connectRetryCount: Connect retry count
+    connectRetryCountHint: >-
+      Tentatives sur erreur transitoire. Recommandé : 1 (défaut), 3 pour Azure SQL.
+    connectRetryInterval: Connect retry interval (s)
+    connectRetryIntervalHint: >-
+      Délai entre les tentatives. Recommandé : 10 secondes.
+    multiSubnetFailover: Multi Subnet Failover
+    multiSubnetFailoverHint: >-
+      Essaie toutes les adresses IP en parallèle. Recommandé : true pour un listener de groupe de disponibilité, sinon false.
+    mars: Multiple Active Result Sets (MARS)
+    marsHint: >-
+      Plusieurs batches actifs sur une connexion. Recommandé : false ; EF Core n'en a pas besoin.
+    pooling: Pooling
+    poolingHint: >-
+      Réutilise les connexions physiques. Recommandé : true en production.
+    minPoolSize: Min pool size
+    minPoolSizeHint: >-
+      Connexions gardées ouvertes. Recommandé : 0 (défaut), sauf besoin de préchauffage.
+    maxPoolSize: Max pool size
+    maxPoolSizeHint: >-
+      Maximum de connexions dans le pool. Recommandé : 100 (défaut), à ajuster selon la charge.
 
   token-generator:
     title: Générateur de token
