@@ -182,6 +182,23 @@ tools:
       persisted: Persisted
       sparse: Sparse
 
+  csharp-code-formatter:
+    title: Formateur de code C#
+    description: Nettoyez, minifiez ou réindentez du code C#, avec des options pour supprimer les commentaires et les blocs #region.
+    cardTitle: Formater du code C#
+    input: Code C#
+    output: Résultat
+    copy: Copier le résultat
+    copied: Résultat copié dans le presse-papiers
+    action: Action
+    actionBeautify: Réindenter
+    actionMinify: Minifier
+    actionNone: Nettoyage seul
+    actionHint: La minification supprime toujours les commentaires et les directives de région.
+    removeComments: Supprimer les commentaires
+    removeRegions: Supprimer #region / #endregion
+    indentSize: Taille d'indentation
+
   token-generator:
     title: Générateur de token
     description: >-

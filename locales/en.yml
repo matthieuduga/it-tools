@@ -186,6 +186,23 @@ tools:
       persisted: Persisted
       sparse: Sparse
 
+  csharp-code-formatter:
+    title: C# code formatter
+    description: Clean, minify or beautify C# code, with options to remove comments and #region blocks.
+    cardTitle: Format C# code
+    input: C# code
+    output: Result
+    copy: Copy result
+    copied: Result copied to the clipboard
+    action: Action
+    actionBeautify: Beautify
+    actionMinify: Minify
+    actionNone: Clean only
+    actionHint: Minify always removes comments and region directives.
+    removeComments: Remove comments
+    removeRegions: Remove #region / #endregion
+    indentSize: Indent size
+
   password-strength-analyser:
     title: Password strength analyser
     description: Discover the strength of your password with this client-side-only password strength analyser and crack time estimation tool.
